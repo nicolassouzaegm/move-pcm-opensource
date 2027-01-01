@@ -1,0 +1,7 @@
+{
+  "name": "move-ponto-registrador",
+  "version": "0.1.0-interno.1",
+  "versaoPiloto": "0.1.0-teste.1",
+  "private": true,
+  "type": "module"
+}

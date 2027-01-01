@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {equipmentMetrics} from '../src/domain/indicators.mjs';
+const eq={id:'e',active:true,installation_status:'installed'};
+const v=(id,service_name,started_at,ended_at,final_state='running')=>({id,equipment_id:'e',technician_id:'tech',status:'finalized',service_name,started_at,ended_at,final_state});
+const time=h=>'2026-12-20T'+String(h).padStart(2,'0')+':00:00Z';
+test('ascension is planned, excludes planned time, does not reset exposure or count as failure',()=>{const visits=[v('1','Visita técnica',time(0),time(1)),v('2','Ascensão',time(3),time(5))];const m=equipmentMetrics(eq,visits,[],time(1),time(10));assert.equal(m.plannedHours,2);assert.equal(m.eligibleHours,7);assert.equal(m.operatingHours,7);assert.equal(m.failures,0);assert.equal(m.availability,100)});
+test('ascension failure starts at end; pre-existing outage is not subtracted twice',()=>{const visits=[v('1','Visita técnica',time(0),time(1)),v('2','Ascensão',time(3),time(5),'stopped')];const events=[{equipment_id:'e',opening_visit_id:'2',started_at:time(5),ended_at:null}];const m=equipmentMetrics(eq,visits,events,time(1),time(10));assert.equal(m.plannedHours,2);assert.equal(m.unplannedHours,5);assert.equal(m.failures,1);assert.equal(m.operatingHours,2);assert.equal(m.eligibleHours,7);assert.ok(Math.abs(m.availability-200/7)<1e-8);const overlapping=[{equipment_id:'e',opening_visit_id:'1',started_at:time(2),ended_at:null}];const n=equipmentMetrics(eq,visits,overlapping,time(1),time(10));assert.equal(n.plannedHours,0);assert.equal(n.unplannedHours,8)});

@@ -1,0 +1,24 @@
+import React,{useState,useEffect,useRef} from 'react';
+const norm=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export function ClientSearch({clients,value,onChange,required=false}:{clients:{id:string;name:string}[];value:string;onChange:(id:string)=>void;required?:boolean}){
+const [query,Q]=useState(''),[open,O]=useState(false);
+const root=useRef<HTMLDivElement>(null);useEffect(()=>{const close=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))O(false)};document.addEventListener('pointerdown',close);return()=>document.removeEventListener('pointerdown',close)},[]);
+const selected=clients.find(c=>c.id===value);
+const matches=clients.filter(c=>norm(c.name).includes(norm(query)));
+return <div ref={root} className="client-search"><label>Cliente{required&&<RequiredMark/>}<input aria-label="Cliente" aria-required={required} type="search" autoComplete="off" placeholder="Digite o nome do cliente" value={open?query:selected?.name??query} onFocus={()=>{Q(selected?.name??query);O(true)}} onChange={e=>{Q(e.target.value);O(true);if(value)onChange('')}}  onKeyDown={e=>{if(e.key==='Escape')O(false);if(e.key==='Enter'&&open){e.preventDefault();if(matches.length===1){onChange(matches[0].id);Q(matches[0].name);O(false)}}}}/></label>{open&&<div className="client-results">{matches.length?matches.slice(0,50).map(c=><button type="button" key={c.id}  onClick={()=>{onChange(c.id);Q(c.name);O(false)}}>{c.name}</button>):<p>Nenhum cliente encontrado.</p>}{matches.length>50&&<small>Digite mais letras para refinar a busca.</small>}</div>}</div>
+}
+function formatDate(raw:string,expand=false){let d=raw.replace(/\D/g,'').slice(0,8);if(expand&&d.length===6)d=d.slice(0,4)+'20'+d.slice(4);return [d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/')}
+function formatTime(raw:string){const d=raw.replace(/\D/g,'').slice(0,4);return [d.slice(0,2),d.slice(2)].filter(Boolean).join(':')}
+export function DateTimeFields({label,value,onChange}:{label:string;value:string;onChange:(v:string)=>void}){
+const display=value.includes('T')?value.slice(0,10).split('-').reverse().join('/')+' '+value.slice(11,16):value;
+const [date='',time='']=display.split(' ');
+return <div className="date-time-row"><label>Data {label}<RequiredMark/><input aria-label={'Data '+label} aria-required="true" type="text" inputMode="numeric" placeholder="DD/MM/AAAA" value={date} onChange={e=>onChange(formatDate(e.target.value)+' '+time)} onBlur={()=>onChange(formatDate(date,true)+' '+time)}/></label><label>Hora {label}<RequiredMark/><input aria-label={'Hora '+label} aria-required="true" type="text" inputMode="numeric" placeholder="HH:MM" value={time} onChange={e=>onChange(formatDate(date,true)+' '+formatTime(e.target.value))}/>{date===todayDate().trim()&&<button type="button" className="time-now" onClick={()=>onChange(date+' '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()))}>Agora</button>}</label></div>
+}
+
+export const todayDate=()=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date())+' ';
+
+export function RequiredMark(){return <span className="required-mark" aria-hidden="true"> *</span>}
+export function RequiredHint(){return <p className="required-hint"><span aria-hidden="true">*</span> Campo obrigatório · demais campos opcionais, quando aplicável.</p>}
+export function StepHeading({number,title,subtitle}:{number:number;title:string;subtitle?:string}){return <div className="tech-step"><span aria-hidden="true">{number}</span><div><h3>{title}</h3>{subtitle&&<small>{subtitle}</small>}</div></div>}
+export function Completion({missing,busy,label,onClick,waiting=''}:{missing:string[];busy:boolean;label:string;onClick?:()=>void;waiting?:string}){return <div className="tech-completion"><div aria-live="polite">{missing.length?<><b>Falta preencher ({missing.length})</b><ul>{missing.map(m=><li key={m}>{m}</li>)}</ul></>:<b className="ready-text">✓ Informações conferidas. Pronto para finalizar.</b>}</div><button className="tech-primary" type={onClick?'button':'submit'} disabled={busy||!!waiting} onClick={onClick}>{busy?'Gravando…':waiting||label}</button></div>}
+export function EquipmentHint({client,count,loading,retry}:{client:string;count:number;loading:boolean;retry?:()=>void}){if(retry&&client&&!loading)return <small className="field-help" role="alert">Não foi possível consultar os equipamentos. <button type="button" onClick={retry}>Tentar de novo</button></small>;return <small className="field-help">{!client?'Selecione o cliente primeiro.':loading?'Consultando equipamentos…':count===0?'Nenhum equipamento disponível para este serviço. Confira o cliente ou fale com a gestão.':count===1?'1 equipamento disponível. Confirme a identificação.':count+' equipamentos disponíveis.'}</small>}

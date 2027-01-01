@@ -1,0 +1,40 @@
+/* Módulo Vendas: usa as cores do PCM. Tudo fica dentro de .vnd para não mexer nas outras telas. */
+.vnd:not([hidden]){display:grid;gap:var(--space-3);font-size:var(--text-md);line-height:1.45;min-width:0}
+.vnd h3{font-size:14px;margin:0;overflow-wrap:anywhere}.vnd p{margin:0}.vnd .fraco{color:var(--muted);font-size:var(--text-sm)}
+.vnd a{color:var(--accent)}
+.vnd button,.vnd a.botao{background:var(--brand);color:#fff;border:1px solid var(--brand-line);border-radius:var(--radius);padding:4px 12px;font-size:var(--text-md);text-decoration:none}
+.vnd a.botao{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-h-sm)}
+.vnd button.leve,.vnd a.botao.leve{background:transparent;color:var(--text);border-color:#45474b}
+.vnd :is(button,a.botao):hover:not(:disabled){border-color:var(--accent)}
+.vnd button.texto{background:none;border:0;padding:2px;color:var(--accent);text-decoration:underline}.vnd button.texto.perigo{color:#fca5a5;margin-left:auto}
+.vnd :is(input,select,textarea){width:100%;padding:5px 9px;border-radius:var(--radius)}
+.vnd label{gap:3px;font-size:var(--text-sm);color:var(--muted);min-width:0}
+.vnd .bloco{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--space-3);display:grid;gap:var(--space-2);min-width:0;justify-items:start}
+.vnd .bloco>*{max-width:100%}.vnd .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.vnd .aviso{padding:8px 12px;border-radius:var(--radius);background:#172d22;color:#a3edc2}.vnd .aviso.erro{background:#3a1616;color:#fca5a5}.vnd .aviso button{margin-left:12px}
+.vnd .urgente{color:#fdba74}
+
+
+.vnd .resumo{display:grid;gap:var(--space-2);min-width:0}.vnd .resumo header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:var(--control-h);border:0;padding:0}
+
+.vnd .resumo header>button{margin-left:auto}
+.vnd .lista{list-style:none;margin:0;padding:0;width:100%}
+.vnd .lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--border)}.vnd .lista li:first-child{border:0}
+.vnd .lista li>div{min-width:0;overflow-wrap:anywhere}.vnd .lista li>button{flex:none}.vnd .lista span{display:block;font-size:var(--text-sm)}
+.vnd .etapa,.vnd .licitacao{max-width:1100px}
+
+.vnd .abas{display:flex;flex-wrap:wrap;gap:6px}.vnd .abas button{background:transparent;border-color:var(--border);color:var(--muted)}
+.vnd .abas button[aria-pressed=true]{background:#172d22;border-color:var(--accent);color:#a3edc2}
+.vnd .filtros{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.vnd .filtros label{flex:0 1 250px}.vnd .filtros p{padding-bottom:5px}
+.vnd .selo{background:#202326;color:var(--text);border-radius:6px;padding:3px 9px;font-size:var(--text-sm)}.vnd .selo.urgente{background:#3a2c12;color:#fdba74}.vnd .selo.servico{background:#172d22;color:#a3edc2}
+.vnd .objeto{max-width:75ch;overflow-wrap:anywhere;max-height:9em;overflow:auto}
+.vnd dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;margin:0;width:100%}.vnd dt{color:var(--muted);font-size:var(--text-sm)}.vnd dd{margin:0;overflow-wrap:anywhere}
+
+.vnd .etapa{display:block}.vnd .etapa summary{cursor:pointer;font-weight:600}.vnd .etapa summary span{float:right;font-weight:400;color:var(--muted)}.vnd .etapa .lista{margin-top:8px}
+.vnd .ficha{justify-items:stretch;max-width:760px}.vnd .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-3)}.vnd .largo{grid-column:1/-1}
+.vnd .origem{display:grid;gap:6px;border-left:3px solid var(--accent);padding-left:12px}
+.vnd fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 14px}.vnd legend{color:var(--muted);font-size:var(--text-sm);padding:0 0 4px}
+.vnd .marcar{display:flex;align-items:center;gap:8px;color:var(--text);padding:3px 0;font-size:var(--text-md)}.vnd .marcar input{width:16px;height:16px;margin:0;accent-color:#16a34a}
+@media(max-width:720px){.vnd .campos{grid-template-columns:minmax(0,1fr)}.vnd button.texto{min-height:var(--touch-h);min-width:40px}.vnd .marcar{min-height:var(--touch-h)}.vnd .marcar input{width:20px;height:20px}.vnd a.botao,.vnd .lista button{min-height:var(--touch-h)}.vnd .filtros label{flex:1 1 140px}.vnd .licitacao .linha :is(button,a.botao){flex:1 1 auto;text-align:center}}
+.vnd-propostas{display:block;width:100%;height:calc(100dvh - var(--topo) - 28px - var(--reserva-pe));min-height:520px;margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}.vnd-propostas[hidden]{display:none}
+@media(max-width:720px){.vnd-propostas{width:calc(100% + 24px);margin:10px -12px 0;border-width:1px 0;border-radius:0;height:calc(100dvh - var(--topo) - 22px - var(--reserva-pe))}}

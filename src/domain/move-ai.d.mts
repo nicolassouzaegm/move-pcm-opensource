@@ -1,0 +1,10 @@
+export type Row={id:string;text:string;date:string|null};
+export type Bucket={preventives:number;items:number;rows:Row[]};
+export type OperationalSummary={today:string;asOf:string;equipment:{active:number;unconfirmed:number;rows:Row[];unconfirmedRows:Row[]};overdue:Bucket;nextDays:Bucket;pending:{total:number;blocking:Row[];unclassified:number;rows:Row[]};stopped:Row[];contracts:{expired:Row[];expiring:Row[];anniversaries:Row[]}};
+export type LaudoRow={id:string;hotel:boolean;client_name:string;service:string;due_on:string|null};
+export type LaudoSummary={total:number;late:Row[];wait:Row[]};
+export function civilDate(v:string|Date):string;
+export function canAccessMoveAi(p:{role:string;active:boolean}|null|undefined):boolean;
+export function isDenied(e:unknown):boolean;
+export function operationalSummary(snapshot:unknown):OperationalSummary;
+export function laudoSummary(rows:LaudoRow[],today:string,includeSales:boolean):LaudoSummary;

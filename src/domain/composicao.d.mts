@@ -1,0 +1,10 @@
+export const UNIDADES:string[];
+export function lerQuantidade(texto:string):string|null;
+export function lerPercentual(texto:string):number|null;
+export function totalLinha(quantidade:string|number,unitario:number|null|undefined):number|null;
+export type Calculo={subtotal:number;desconto:number;total:number;custo:number;resultado:number;margem:number|null;semValor:number;semCusto:number;erro:string|null};
+export function calcular(itens:{quantity:string|number;unit_cents:number|null;cost_cents?:number|null}[],tipo:string,valor:number):Calculo;
+export function reais(centavos:number):string;
+export function quantidadeTexto(q:string|number):string;
+export type ValoresDocumento={ref:string;temValor:boolean;totalCentavos:number;subtotal:string;desconto:string;total:string;itens:{descricao:string;detalhe:string;total:string}[]};
+export function documentoValores(linhas:unknown[],modo:string):ValoresDocumento[];

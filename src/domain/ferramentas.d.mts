@@ -1,0 +1,13 @@
+export type Condicao='boa'|'desgastada'|'danificada';
+export type Movimento='entrega'|'transferencia'|'devolucao'|'perda'|'recuperacao';
+export type Ferramenta={id:string;code:string;name:string;serial_number:string;condition:Condicao;photo_path?:string;calibration_due:string|null;holder_id:string|null;team_id?:number|null;manufacturer?:string;model?:string;lost:boolean;active:boolean};
+export type Registro={id:number;tool_id:string;kind:Movimento;from_id:string|null;to_id:string|null;from_team?:number|null;to_team?:number|null;condition:Condicao;note:string;created_at:string;accepted_at:string|null};
+export const CONDICOES:Record<Condicao,string>;
+export const MOVIMENTOS:Record<Movimento,string>;
+export function comAlguem(t:Ferramenta):boolean;
+export function movimentosPossiveis(t:Ferramenta):Movimento[];
+export function temDestino(tipo:Movimento):boolean;
+export function calibracao(t:Ferramenta,hoje:string):''|'vencida'|'vencendo';
+export function ultimas(movimentos:Registro[]):Map<string,Registro>;
+export function termoPendente(ultima:Registro|undefined):Registro|null;
+export function filtrar(f:Ferramenta[],filtro:{termo?:string;situacao?:string},nomes:Map<any,string>,hoje:string,movimentos:Registro[]):Ferramenta[];

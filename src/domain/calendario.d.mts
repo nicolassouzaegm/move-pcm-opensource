@@ -1,0 +1,14 @@
+import type {HistoryAttendance} from './history.mjs';
+export type Situacao='executado'|'plano'|'aviso';
+export type Evento={id:string;dia:string;hora:string|null;cliente:string;titulo:string;situacao:Situacao;visita?:string;importado?:HistoryAttendance;pagina?:string;equipamentos?:string[];pessoas?:string[];tipos?:string[];paraTodos?:boolean;semCliente?:boolean;plano?:any;aviso?:any};
+export type Fontes={visitas:any[];importados:HistoryAttendance[];avisos:any[];ocorrencias:any[];ciclos:any[];equipamentos:any[];clientes:any[];planos?:any[];pendencias?:any[]};
+export const SITUACOES:Record<Situacao,string>;
+export function diaCivil(v:string|number|Date):string;
+export function hora(v:string|null):string|null;
+export function somarDias(d:string,n:number):string;
+export function somarMeses(d:string,n:number):string;
+export function domingoDe(d:string):string;
+export function semanaDe(d:string):string[];
+export function gradeDoMes(d:string):string[][];
+export function montarEventos(fontes:Fontes,hoje:string):Evento[];
+export function porDia(eventos:Evento[]):Map<string,Evento[]>;

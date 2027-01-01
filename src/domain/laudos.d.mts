@@ -1,0 +1,13 @@
+export type LaudoStatus='late'|'wait'|'ok';
+export function laudoStatus(dueOn:string|null,today:string):LaudoStatus;
+export function laudoNoControle(dueOn:string|null,today:string):boolean;
+export const laudoLabels:Record<LaudoStatus,string>;
+export function addMonths(date:string,months:number):string;
+export function byDue(a:{due_on:string|null;client_name:string;service:string},b:{due_on:string|null;client_name:string;service:string}):number;
+export type NoticeStage='late'|'7'|'30'|'60';
+export const noticeLabels:Record<NoticeStage,string>;
+export function noticeStage(dueOn:string|null,today:string):NoticeStage|null;
+export function noticeKey(id:string,dueOn:string,stage:string):string;
+export function pendingNotices<T extends {id:string;due_on:string|null;review_note:string|null}>(rows:T[],done:Set<string>,today:string):{ready:(T&{stage:NoticeStage})[];review:(T&{stage:NoticeStage})[]};
+export function noticeMessage(rows:{service:string;due_on:string|null;stage:NoticeStage}[]):string;
+export function whatsappNumber(phone:string|null|undefined):{number:string;landline:boolean}|null;

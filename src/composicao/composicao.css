@@ -1,0 +1,31 @@
+.composicao{margin-top:10px;border-top:1px solid var(--border);padding-top:8px;min-width:0;max-width:100%}
+.composicao h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.composicao p{margin:4px 0;font-size:13px}
+.composicao .comp-itens,.composicao .comp-categorias ul{list-style:none;margin:0 0 6px;padding:0}
+.composicao .comp-itens>li{border-bottom:1px solid var(--border);padding:6px 0}
+.composicao .comp-linha{display:flex;gap:8px;align-items:center;justify-content:space-between;min-width:0}
+.composicao .comp-linha>div{min-width:0;overflow-wrap:anywhere}
+.composicao .comp-linha b{font-size:14px}
+.composicao .comp-total{flex:none;margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.composicao .comp-acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+.composicao .comp-excluir{color:#fca5a5}
+.composicao .comp-discreto{background:transparent;color:var(--muted);text-decoration:underline;border:0}
+.composicao .comp-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.composicao .comp-campos label{display:grid;gap:2px;margin:0;font-size:11px;color:var(--muted);align-content:end;min-width:0}
+.composicao input,.composicao select{width:100%;min-width:0;height:34px;margin:0;padding:4px 8px;font-size:14px;border-radius:6px}
+.composicao .comp-largo{grid-column:1/-1}
+.composicao .comp-desconto{max-width:360px}
+.composicao .comp-resumo{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0}
+.composicao .comp-resumo div{display:flex;gap:6px;align-items:baseline}
+.composicao .comp-resumo dt{font-size:12px;color:var(--muted)}
+.composicao .comp-resumo dd{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.composicao .comp-destaque dd{font-size:17px;font-weight:700}
+.composicao .comp-rentabilidade{border-top:1px dashed var(--border);padding-top:6px}
+.composicao .comp-categorias{border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:6px}
+.composicao .comp-categorias ul{max-height:220px;overflow:auto;margin:6px 0 0}
+.composicao .comp-categorias li{margin-bottom:4px}
+.composicao .comp-categorias button{flex:none}
+@media(max-width:720px){.composicao input,.composicao select{height:40px;font-size:16px}.composicao button{min-height:40px}.composicao .comp-campos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.os-valores td:last-child{text-align:right;white-space:nowrap}
+.pcm-os-toolbar label.os-valores-opcao{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0;font-size:13px;color:#fff}
+.pcm-os-toolbar .os-valores-opcao select{width:auto;padding:8px;border-radius:8px}

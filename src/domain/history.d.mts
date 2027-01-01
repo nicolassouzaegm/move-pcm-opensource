@@ -1,0 +1,10 @@
+export type HistoryAttendance={id:string;auvoId:string;clientId:string;clientName:string;date:string;startedAt:string|null;endedAt:string|null;kind:string;situation:string;description:string|null;fault:string|null;initialState:string|null;finalState:string|null;downtimeStart:string|null;downtimeEnd:string|null;pending:string|null;partsUsed:string|null;partsRequired:string|null;equipmentIds:string[];executorIds:string[];activityIds:string[];activities:string[]};
+export const PREVENTIVE:string[];
+export const CORRECTIVE:string;
+export function normalizeHistory(rows:any[],serviceTypes:{id:string;name:string}[]):HistoryAttendance[];
+export function durationHours(a:HistoryAttendance):number|null;
+export function filterHistory(list:HistoryAttendance[],filters?:{client?:string;equipment?:string;equipmentIds?:Set<string>;executor?:string;activity?:string;from?:string;to?:string}):HistoryAttendance[];
+export function historySummary(list:HistoryAttendance[]):{attendances:number;activities:number;preventive:number;corrective:number;engineering:number;withPending:number;withoutTimes:number;hours:number;manHours:number};
+export function historyLabor(list:HistoryAttendance[]):{id:string;hours:number;visits:number}[];
+export function mergeLabor(a:{id:string;hours:number;visits:number}[],b:{id:string;hours:number;visits:number}[]):{id:string;hours:number;visits:number}[];
+export function historyDowntime(list:HistoryAttendance[],equipmentId:string,from:string,to:string):{hours:number;failures:number};

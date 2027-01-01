@@ -1,0 +1,14 @@
+begin;
+create index if not exists pcm_auvo_creator_idx on public.auvo_delivery_settings(creator_auvo_id);
+create index if not exists pcm_auvo_sync_actor_idx on public.auvo_sync_history(actor_id);
+create index if not exists pcm_amendment_author_idx on public.visit_amendments(created_by);
+create index if not exists pcm_amendment_visit_idx on public.visit_amendments(visit_id,created_at);
+create index if not exists pcm_os_review_author_idx on public.visit_os_reviews(reviewed_by);
+alter policy pcm_admin_profiles_update on public.profiles using ((select pcm_private.is_admin()) and id<>(select auth.uid())) with check ((select pcm_private.is_admin()) and id<>(select auth.uid()));
+drop policy pcm_admin_profiles_read on public.profiles;
+alter policy profile_self_read on public.profiles using (id=(select auth.uid()) or (select pcm_private.is_admin()));
+drop policy pcm_items_admin on public.plan_items;
+create policy pcm_items_admin_insert on public.plan_items for insert to authenticated with check ((select pcm_private.is_admin()) and exists(select 1 from public.plan_versions p where p.id=plan_items.plan_version_id and p.status='draft'));
+create policy pcm_items_admin_update on public.plan_items for update to authenticated using ((select pcm_private.is_admin()) and exists(select 1 from public.plan_versions p where p.id=plan_items.plan_version_id and p.status='draft')) with check ((select pcm_private.is_admin()) and exists(select 1 from public.plan_versions p where p.id=plan_items.plan_version_id and p.status='draft'));
+create policy pcm_items_admin_delete on public.plan_items for delete to authenticated using ((select pcm_private.is_admin()) and exists(select 1 from public.plan_versions p where p.id=plan_items.plan_version_id and p.status='draft'));
+commit;

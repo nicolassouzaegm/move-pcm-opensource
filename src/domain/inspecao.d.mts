@@ -1,0 +1,16 @@
+export type FotoInspecao={name:string;bytes:ArrayBuffer;largura:number;altura:number;unreadable?:boolean};
+export type ItemInspecao={id:string;situacao:''|'nc'|'ok'|'na'|'nv';local:string;descricao:string;medicao:string;unidade:string;instrumento:string;criterio:string;referencia:string;recomendacao:string;prazo:string;fotos:FotoInspecao[]};
+export type Registro={ano:number;sequencia:number;revisao:number;assinatura:string};
+export type Minuta={registro?:Registro;id:string;titulo:string;cliente:string;endereco:string;equipamento:string;data:string;inspetor:string;objetivo:string;conclusao:string;soNaoConformes:boolean;itens:ItemInspecao[]};
+export const SITUACOES:Record<'nc'|'ok'|'na'|'nv',string>;
+export const AVISO:string;
+export const AVISO_NUMERADA:string;
+export function numeroDe(r:{ano:number;sequencia:number;revisao:number}):string;
+export function conteudo(m:Minuta):Record<string,unknown>;
+export function registroValido(m:Minuta):Registro|null;
+export const CAMPOS_ITEM:[keyof ItemInspecao&string,string][];
+export function dataBr(d:string):string;
+export function problemas(m:Minuta):string[];
+export function contagem(itens:ItemInspecao[]):{nc:number;ok:number;na:number;nv:number};
+export function documento(m:Minuta):{titulo:string;aviso:string;dados:[string,string][];resumo:string;secao:string;vazio:string;itens:{titulo:string;campos:[string,string][];fotos:FotoInspecao[]}[];conclusao:string};
+export function docx(m:Minuta,empresa:{name:string;cnpj:string;crea:string;address:string;phone:string;email:string}):Uint8Array;

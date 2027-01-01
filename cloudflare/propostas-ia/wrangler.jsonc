@@ -1,0 +1,14 @@
+{
+  "name": "move-propostas-ia",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true },
+  "vars": {
+    "SUPABASE_URL": "https://your-project-ref.supabase.co",
+    // Chave pública do PCM, a mesma que o navegador recebe.
+    "SUPABASE_CHAVE_PUBLICA": "sb_publishable_replace_me"
+  }
+}

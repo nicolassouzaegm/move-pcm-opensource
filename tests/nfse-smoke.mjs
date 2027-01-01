@@ -1,0 +1,65 @@
+// Percorre a NFS-e da medição no navegador, com serviço fiscal de mentira. Nenhuma nota real é emitida.
+import {chromium} from 'playwright';
+import {abrirModulo} from './_menu.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const host='https://pcm-browser-test.invalid',pasta='browser-results/',agora=()=>new Date().toISOString();
+const cab={'content-type':'application/json','access-control-allow-origin':'*','access-control-allow-methods':'*','access-control-allow-headers':'*'};
+const lote='11111111-2222-4333-8444-555555555555',dps='DPS'+'1'.repeat(42),chave='3'.repeat(50);
+const linha={visit_id:'v1',client_id:'1',batch:lote,title_id:null,day:'2026-12-20',due:'2027-01-20',cents:125000,description:'Manutenção fictícia',document_type:'NF',
+ clients:{name:'Hotel Simulado',tax_document:'11.222.333/0001-81',address:'Av Brasil, 500',city:'Governador Valadares',postal_code:'35010000',state:'MG'}};
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME||undefined});
+const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',locale:'pt-BR',timezoneId:'America/Sao_Paulo'}),page=await context.newPage(),erros=[],pedidos=[];
+page.on('pageerror',e=>erros.push(e.message));
+let nota=null,recusar=true,aceitar=false;const dialogos=[];
+page.on('dialog',d=>{dialogos.push(d.message());return aceitar?d.accept():d.dismiss()});
+const user={id:'0000000a-0000-4000-8000-000000000003',aud:'authenticated',role:'authenticated',email:'x@fixture.invalid',app_metadata:{},user_metadata:{},created_at:agora()},s=Math.floor(Date.now()/1000);
+const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url'),auth={access_token:b64({alg:'HS256',typ:'JWT'})+'.'+b64({sub:user.id,exp:s+3600})+'.x',refresh_token:'x',expires_in:3600,expires_at:s+3600,token_type:'bearer',user};
+function fiscal(p){
+ pedidos.push(p);
+ if(p.acao==='situacao')return {pronto:true,validade:'2027-05-12T20:03:56Z',http:404};
+ if(p.acao==='testar')return recusar?{aprovado:false,etapas:[{nome:'Emissão',ok:false,detalhe:'E0310 Código não administrado'}]}:{aprovado:true,etapas:['Emissão','Consulta','XML','Cancelamento'].map(nome=>({nome,ok:true,detalhe:''}))};
+ if(p.acao==='preparar')nota={estado:'rascunho',nacional:1,ambiente:'1',numero:null,protocolo:null,cancelamento:null,motivo:null,retorno:null,dps:'<infDPS Id="'+dps+'"><vServ>1250.00</vServ></infDPS>'};
+ if(p.acao==='emitir')Object.assign(nota,{estado:'pendente',retorno:'Use Consultar DPS. Não emita de novo.'});
+ if(p.acao==='consultar')Object.assign(nota,{estado:'autorizada',numero:'77',protocolo:chave,retorno:'NFS-e autorizada. XML salvo. DANFSe pendente.'});
+ if(p.acao==='cancelar')Object.assign(nota,{cancelamento:'confirmado',retorno:'Cancelamento confirmado pela SEFIN.'});
+ if(p.acao!=='status')nota={...nota,atualizado_em:agora()};
+ return {nota};
+}
+await page.route(host+'/**',async route=>{
+ const req=route.request(),p=new URL(req.url()).pathname,fim=p.split('/').at(-1);let v=[];
+ if(req.method()==='OPTIONS')return route.fulfill({status:204,headers:cab});
+ if(p.endsWith('/token'))v=auth;else if(p.endsWith('/auth/v1/user'))v=user;
+ else if(fim==='profiles')v=[{id:user.id,name:'Teste',role:'admin',active:true}];
+ else if(fim==='fin_tenho_acesso')v=true;else if(fim==='vendas_tenho_acesso')v=false;
+ else if(fim==='fin_painel')v=[{saldo_centavos:0,saldo_em:agora(),historico_inicio:null,erro:null}];
+ else if(fim==='pcm_charges')v=[linha,{...linha,visit_id:'v2',batch:null,clients:{...linha.clients,name:'RST 01 Empreendimentos Imobiliários SPE LTDA'}}];
+ else if(fim==='pcm_nfse')v=[{numero:nota?.numero,protocolo:nota?.protocolo,dps:nota?.dps,xml:'<NFSe/>',pdf:null}];
+ else if(fim==='pcm-nfse')v=fiscal(req.postDataJSON());
+ if(Array.isArray(v)&&req.headers().accept?.includes('vnd.pgrst.object'))v=v[0]??null;
+ await route.fulfill({status:200,headers:cab,body:JSON.stringify(v)});
+});
+const botao=name=>page.getByRole('button',{name,exact:true});
+const foto=async nome=>{const w=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(w[0]<=w[1]+1,nome+' passou da largura: '+w);await page.locator('fieldset').screenshot({path:pasta+nome+'.png'})};
+fs.mkdirSync(pasta,{recursive:true});
+await page.goto(process.env.PCM_URL??'http://127.0.0.1:4173/');
+await page.getByLabel('E-mail').fill(user.email);await page.getByLabel('Senha').fill('fixture-only');await botao('Entrar').click();
+await abrirModulo(page,'Financeiro');
+const abrirMenu=page.getByRole('button',{name:'Abrir menu'});if(await abrirMenu.isVisible())await abrirMenu.click();
+await page.getByRole('navigation',{name:'Menu do Financeiro'}).getByRole('button',{name:/^Cobranças/}).click();await botao('Serviços pendentes').click();
+const nome=await page.locator('table.pendentes tbody td:nth-child(3)').boundingBox();assert.ok(nome.width>250,'nome do cliente espremido: '+nome.width);
+await page.locator('table.pendentes').screenshot({path:pasta+'pendentes-celular.png'});
+await botao('Testar conexão com a SEFIN').click();await page.getByText('SEFIN conectada.',{exact:false}).waitFor();
+await page.getByLabel('Código de tributação nacional').fill('140201');await page.getByLabel('Tributos do Simples (%)').fill('3');
+await botao('Testar sem valor fiscal').click();await page.getByText('E0310').waitFor();
+recusar=false;await botao('Testar sem valor fiscal').click();await page.getByText('Teste aprovado pela SEFIN.',{exact:false}).waitFor();await foto('nfse-teste-celular');
+assert.equal(pedidos.at(-1).campos.totalSN,'3.00');assert.equal(nota,null,'o teste não cria nota');
+await botao('Preparar DPS').click();await botao('Emitir NFS-e real').waitFor();await page.getByText('R$ 1.250,00',{exact:false}).last().waitFor();await foto('nfse-preparada-celular');
+await botao('Emitir NFS-e real').click();assert.equal(dialogos.length,1);assert.ok(!pedidos.some(p=>p.acao==='emitir'),'recusar a confirmação não emite');
+aceitar=true;await botao('Emitir NFS-e real').click();await botao('Consultar DPS').waitFor();
+assert.equal(pedidos.find(p=>p.acao==='emitir').confirmar,dps);assert.equal(await botao('Emitir NFS-e real').count(),0,'pendente não oferece nova emissão');
+await botao('Consultar DPS').click();await page.getByText('NF 77',{exact:false}).waitFor();await foto('nfse-autorizada-celular');
+assert.ok((await page.getByRole('link',{name:'Abrir na consulta pública'}).getAttribute('href')).endsWith(chave));
+await page.getByText('Cancelar NFS-e',{exact:true}).click();await page.getByLabel('Justificativa').fill('Emitida com dado incorreto');await botao('Solicitar cancelamento').click();
+await page.getByText('NFS-e cancelada',{exact:true}).waitFor();assert.equal(pedidos.at(-1).confirmar,chave);
+assert.deepEqual(erros,[]);await browser.close();console.log('NFS-e: ok');

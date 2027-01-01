@@ -1,0 +1,23 @@
+/* Tokens MOVE v2 (Dark Operacional). Carregado em todo o sistema por main.tsx.
+   Os nomes antigos (--bg, --panel, --text, --muted, --surface-2) seguem em style.css e apontam para estes. */
+:root{
+ --bg-canvas:#0B0E11;--bg-surface-1:#12161B;--bg-surface-2:#171C22;
+ --border-subtle:1px solid rgba(255,255,255,.08);--border-strong:1px solid rgba(255,255,255,.16);
+ --text-primary:#F2F4F5;--text-secondary:#A7AFB8;
+ /* Marca: só ação principal. */
+ /* Verde institucional com transparência; a borda clara dá o contorno. Só sobre fundo escuro: no papel use #006633. */
+ --brand:rgba(0,138,69,.56);--brand-hover:rgba(0,138,69,.78);--brand-line:rgba(92,208,146,.42);--on-brand:#FFFFFF;
+ /* Destaque: só foco, seleção e resultado positivo. */
+ --highlight:#B4CC5C;--highlight-soft:#1E2517;
+ --status-warning:#E3A93C;--status-warning-soft:#2B2312;
+ --status-danger:#E88078;--status-danger-soft:#2D1918;
+ --status-neutral:#A7AFB8;--status-neutral-soft:#20262D;
+ --topbar-h:48px;--sidebar-w:240px;--sidebar-w-icon:56px;
+ /* Botões de canto, altura real da barra de cima e espaço guardado embaixo para o voltar. */
+ --canto:36px;--topo:calc(var(--topbar-h) + env(safe-area-inset-top,0px));--reserva-pe:calc(72px + env(safe-area-inset-bottom,0px));
+}
+@media(max-width:720px){:root{--canto:42px}}
+/* Algarismos de mesma largura em moeda, data, percentual, hora, NF e contador.
+   Nas telas antigas, só onde o número fica em coluna, campo ou indicador: eles são mais largos e, em texto corrido, quebravam linhas. */
+.mv-shell,.mv-num,.shell :is(td,input,select,.numero,.valor,.manchete,.cards strong,.pcm-kpi strong,.move-ai-card strong,.fin-contador){font-variant-numeric:tabular-nums}
+.pcm-os-layer :is(td,input),.pcm-label-layer :is(td,input){font-variant-numeric:normal}

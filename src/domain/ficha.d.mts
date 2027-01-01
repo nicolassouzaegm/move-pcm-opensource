@@ -1,0 +1,13 @@
+export type LinhaEpi={data:string;descricao:string;ca:string;assinatura:string|null};
+export const TITULO:string;
+export const TERMO_TITULO:string;
+export const TERMO:string[];
+export const PENDENTE:string;
+export function linhasEpi(registros:any[],pedidos:any[]):LinhaEpi[];
+export const COLUNAS:number[];
+export function definicaoFichaEpi(pessoa:{name:string;job_title?:string|null},linhas:LinhaEpi[],logo:string,empresa:{name:string;cnpj:string}):any;
+export const TITULO_DEVOLUCOES:string;
+export function descricaoEpi(p:{item:string;description?:string|null;size?:string|null;quantity?:number;unit_code?:string|null}):string;
+export type LinhaDevolucao={data:string;equipamento:string;quantidade:string;condicao:string;situacao:string};
+export function linhasDevolucao(devolucoes:any[],pedidos:any[],nomes:Map<string,string>,condicoes:Record<string,string>,destinos:Record<string,string>):LinhaDevolucao[];
+export function definicaoRelatorioDevolucoes(pessoa:{name:string},linhas:LinhaDevolucao[],logo:string,empresa:{name:string;cnpj:string}):any;

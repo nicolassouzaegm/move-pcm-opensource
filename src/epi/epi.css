@@ -1,0 +1,28 @@
+/* EPI: telas compactas, sem rolagem lateral em 360 px. */
+.epi-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.epi-tiles button{background:var(--bg-surface-2);border:1px solid rgba(255,255,255,.16);color:var(--text);min-height:66px;text-align:left;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+.epi-tiles small{font-size:11px}
+.epi-manager{display:grid;gap:8px;align-content:start}
+.epi-manager>*{min-width:0}
+.epi-topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.epi-panel .epi-filters button{padding:6px 10px;min-height:32px;font-size:13px}
+.epi-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.epi-campo{display:grid;gap:4px;font-size:13px;align-content:start;min-width:0;margin:0}
+.epi-campo input,.epi-campo select,.epi-campo textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0}
+.epi-row .epi-campo{max-width:none}
+.epi-form{display:grid;gap:8px;min-width:0}
+.epi-item{border:1px solid var(--border);border-radius:8px;padding:10px;display:grid;gap:8px;min-width:0;margin:0}
+.epi-enviar{width:100%;min-height:44px;font-weight:600;white-space:normal}
+.epi-marca{display:flex;gap:8px;align-items:center;font-size:13px}
+.epi-marca input{width:21px!important;height:21px;flex:0 0 21px;accent-color:#49bd80}
+.epi-saldos{display:flex;flex-wrap:wrap;gap:6px}
+.epi-saldos span{background:var(--bg-surface-2);border-radius:6px;padding:4px 8px;font-size:12px;display:flex;gap:6px}
+.epi-sub{display:grid;gap:4px;border-left:2px solid var(--border);padding-left:8px;min-width:0}
+.epi-row{overflow-wrap:anywhere}
+.epi-atencao{border-color:#b07a35}
+.epi-status.disputed,.epi-status.cancelled{background:#4a2324;color:#ffc4c4}
+.epi-avisos{display:grid;gap:6px;margin:6px 0}
+.epi-aviso{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;background:#172d22;border:1px solid #39654c;color:var(--text);padding:10px 12px}
+.epi-aviso small{color:#a3edc2}
+@media(max-width:420px){.epi-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.epi-tiles button:last-child{grid-column:1/-1}.epi-tiles button{padding:8px 6px}.epi-tiles b{font-size:13px}.epi-options{grid-template-columns:minmax(0,1fr)!important}}
+.epi-descarte{border:1px solid #b07a35;border-radius:8px;padding:8px;display:grid;gap:8px;min-width:0;margin:0;font-size:13px}

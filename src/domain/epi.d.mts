@@ -1,0 +1,15 @@
+export const MOTIVOS:string[];
+export const CATEGORIAS:string[];
+export const CONDICOES:Record<string,string>;
+export function nomeCondicao(c:string):string;
+export const DESTINOS:Record<string,string>;
+export const SITUACOES:Record<string,string>;
+export const STATUS:Record<string,string>;
+export const MOVIMENTOS:Record<string,string>;
+export function destinosDe(situacao:string,exigeInspecao:boolean):string[];
+export function destinosDaDevolucao(condicao:string,exigeInspecao:boolean):string[];
+export function destinoSugerido(condicao:string,exigeInspecao:boolean):string;
+export function comPessoa(p:{status:string;returnable?:boolean;quantity?:number;returned_qty?:number}):number;
+export type Saldo={available:number;reserved:number;with_employee:number;return_pending:number;cleaning:number;inspection:number;maintenance:number;segregated:number;discarded:number;total:number};
+export function resumoEstoque<C extends {id:number}>(catalogo:C[],saldos:any[],unidades:any[],pedidos:any[],devolucoes:any[]):(Saldo&{item:C})[];
+export function csv(linhas:unknown[][]):string;

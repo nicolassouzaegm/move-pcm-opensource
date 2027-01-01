@@ -1,0 +1,1 @@
+alter table public.clients add column if not exists tax_document text, add column if not exists address text, add column if not exists postal_code text, add column if not exists city text, add column if not exists state text, add column if not exists phone text, add column if not exists email text;

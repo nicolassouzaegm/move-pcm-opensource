@@ -1,0 +1,60 @@
+/* Painel do Financeiro. As cinco cores foram conferidas para daltonismo e contraste sobre o fundo escuro. */
+.fin .painel { --entrou: #338ced; --saiu: #e76624; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.fin .painel h3 { margin: 0; } .fin .painel h4 { margin: 12px 0 0; font-size: 13px; } .fin .painel p { margin: 0; }
+.fin .painel .colunas { gap: 12px; align-items: stretch; }
+
+.fin .movimentacoes > .mv-tabela-quadro { margin-top: 8px; } .fin .movimentacoes > .mv-botao { margin-top: 8px; }
+.fin .painel button.ver-lancamentos { background: none; border: 0; border-radius: 4px; padding: 0; color: inherit; font: inherit; text-align: right; text-decoration: underline dotted #6b6f75; text-underline-offset: 4px; }
+.fin .painel button.ver-lancamentos:hover { text-decoration-color: var(--accent); }
+@media (max-width: 900px) { .fin .painel button.ver-lancamentos { min-height: 34px; text-align: left; } }
+.fin .melhor { color: #a3edc2; } .fin .pior { color: #fdba74; }
+.fin dialog.lancamentos { box-sizing: border-box; width: min(720px, calc(100vw - 24px)); max-height: min(86dvh, 900px); padding: 0; overflow: auto; overscroll-behavior: contain; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; }
+.fin dialog.lancamentos::backdrop { background: #000a; }
+.fin .lancamentos header { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 12px 14px; background: var(--panel); border-bottom: 1px solid var(--border); }
+.fin .lancamentos header > div { display: flex; width: 100%; max-width: none; justify-content: space-between; align-items: start; gap: 8px; }
+.fin .lancamentos h3, .fin .lancamentos p { margin: 0; } .fin .lancamentos h4 { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 8px 0 4px; font-size: 13px; }
+.fin .lancamentos .filtros { display: flex; flex-wrap: wrap; justify-content: start; gap: 8px; } .fin .lancamentos .filtros input { flex: 1 1 180px; }
+.fin .lancamentos section { padding: 4px 14px 10px; } .fin .lancamentos ul { list-style: none; margin: 0; padding: 0; }
+.fin .lancamentos li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.fin .lancamentos li > span:nth-child(2) { overflow-wrap: anywhere; }
+.fin .medidor { display: block; height: 6px; margin: 2px 0 5px; border-radius: 3px; background: #16243a; } .fin .medidor span { display: block; height: 100%; border-radius: 3px; background: var(--entrou); }
+
+.fin .cem { display: flex; gap: 2px; height: 28px; margin: 12px 0 4px; }
+.fin .cem span { flex: 0 1 0; min-width: 2px; border-radius: 4px; padding: 5px 6px; color: #0b0b0b; font-size: 12px; font-weight: 600; line-height: 18px; }
+.fin .parte-variavel { background: #338ced; } .fin .parte-equipe { background: #e76624; } .fin .parte-estrutura { background: #00a888; } .fin .cem .parte-imposto { color: #0b0b0b; } .fin .parte-imposto { background: #d28e05; } .fin .parte-sobra { background: #e24d8b; }
+.fin .cor { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; } .fin .cor.entrou, .fin .par .entrou { background: var(--entrou); } .fin .cor.saiu, .fin .par .saiu { background: var(--saiu); }
+.fin .painel .lista { margin: 4px 0 0; } .fin .painel .lista li { padding: 5px 0; align-items: center; } .fin .painel .lista li:last-child { border: 0; } .fin .painel .lista select { width: 190px; flex: none; }
+
+.fin .legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+.fin .meses { position: relative; display: flex; gap: 2px; margin: 18px 0 26px; padding-left: 52px; }
+.fin .escala span { position: absolute; left: 0; right: 0; border-bottom: 1px solid var(--border); font-size: 11px; line-height: 1; padding-bottom: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fin button.mes { position: relative; flex: 1 1 0; min-width: 0; height: 100%; padding: 0; background: none; border: 0; border-radius: 4px 4px 0 0; }
+.fin button.mes:hover { background: #ffffff0d; } .fin button.mes[aria-pressed=true] { background: #ffffff14; }
+.fin .par { display: flex; justify-content: center; align-items: end; gap: 2px; height: 100%; } .fin .par span { width: 34%; max-width: 20px; border-radius: 4px 4px 0 0; }
+.fin .mes small { position: absolute; top: calc(100% + 5px); left: 0; right: 0; font-size: 11px; white-space: nowrap; } .fin .mes[aria-pressed=true] small { color: var(--text); font-weight: 600; }
+.fin .leitura { font-size: 12px; color: var(--muted); } .fin .leitura b { color: var(--text); }
+
+.fin .bloco-tabela { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } .fin .bloco-tabela > button { justify-self: start; }
+.fin button.abrir { background: none; border: 0; padding: 2px 0; color: var(--text); text-align: left; } .fin button.abrir:hover { text-decoration: underline; }
+.fin .fatia { display: inline-block; vertical-align: middle; width: min(120px, 50%); height: 8px; margin-right: 8px; } .fin .fatia span { display: block; height: 100%; min-width: 1px; border-radius: 0 4px 4px 0; background: var(--saiu); } .fin .fatia.entrou { background: none; } .fin .fatia.entrou span { background: var(--entrou); }
+.fin .quem td { background: #0f1a14; padding: 4px 24px; }
+
+.fin .painel .entrada > span:first-child { min-width: 0; overflow-wrap: anywhere; } .fin .entrada .botoes { flex: none; } .fin .justificativa { color: #a3edc2; font-size: 12px; }
+.fin .justificar { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; } .fin .justificar input { width: 300px; }
+/* Sem isto, o seletor fica da largura do maior nome de cliente e empurra a página no celular. */
+.fin .bloco-tabela > label { grid-template-columns: minmax(0, 1fr); } .fin .bloco-tabela > label select { width: 100%; max-width: 420px; }
+.fin .conferidas { margin-top: 12px; } .fin .conferidas summary { cursor: pointer; font-size: 13px; }
+
+/* Oito valores lado a lado só cabem em tela larga; abaixo disso cada mês vira um cartão, como no celular. */
+@media (min-width: 901px) { .fin .painel .resultado-mensal td.numero { white-space: nowrap; } }
+@media (min-width: 901px) and (max-width: 1250px) { .fin .painel .resultado-mensal { display: block; overflow-x: auto; } }
+@media (max-width: 900px) {
+  .fin button.abrir { min-height: 40px; }
+  .fin button.mes { padding: 0; } .fin .meses { padding-left: 44px; } .fin .mes:nth-child(odd) small { visibility: hidden; }
+  .fin .painel tbody td:first-child { grid-column: 1 / -1; } .fin .painel tbody td:not(:first-child) { font-size: 12px; text-align: left; } .fin .painel tr.quem { display: block; }
+  .fin .painel .resultado-mensal thead { display: none; } .fin .painel .resultado-mensal tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .fin .painel .resultado-mensal td.numero { white-space: normal; } .fin .painel .resultado-mensal td.numero > * { white-space: nowrap; }
+  .fin .painel td[data-nome]::before { content: attr(data-nome) ': '; color: var(--muted); }
+  .fin .lancamentos li { grid-template-columns: minmax(0, 1fr) auto; } .fin .lancamentos li > time { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+  .fin .painel .lista li { flex-wrap: wrap; } .fin .painel .lista select { width: 100%; } .fin .colunas .lista li { flex-wrap: nowrap; }
+  .fin .painel .entrada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } .fin .justificar { display: grid; } .fin .justificar input { width: 100%; }
+}

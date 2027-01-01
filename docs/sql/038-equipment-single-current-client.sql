@@ -1,0 +1,1 @@
+create unique index if not exists equipment_one_current_client on public.equipment_client_history(equipment_id) where valid_until is null;

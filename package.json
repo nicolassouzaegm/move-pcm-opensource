@@ -1,0 +1,44 @@
+{
+  "name": "move-pcm",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/version.mjs",
+    "test": "node --test --experimental-strip-types tests/*.test.mjs tests/financeiro/*.test.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.3.16",
+    "@supabase/supabase-js": "2.89.0",
+    "fflate": "0.7.5",
+    "pdfjs-dist": "4.10.38",
+    "pdfmake": "0.3.16",
+    "qrcode": "1.5.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "read-excel-file": "5.8.8"
+  },
+  "devDependencies": {
+    "@peculiar/x509": "3.1.1",
+    "@signpdf/placeholder-pdf-lib": "4.1.0",
+    "@signpdf/signpdf": "4.1.0",
+    "@signpdf/utils": "4.1.0",
+    "@types/pdfmake": "0.3.6",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@xmldom/xmldom": "0.9.12",
+    "asn1js": "4.1.0",
+    "esbuild": "0.28.2",
+    "libxml2-wasm": "0.7.2",
+    "node-forge": "1.6.0",
+    "pdf-lib": "1.17.1",
+    "pkijs": "4.0.1",
+    "reflect-metadata": "0.2.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "xml-crypto": "6.4.0"
+  }
+}

@@ -1,0 +1,5 @@
+alter table public.auvo_historical_tasks add column if not exists author_id uuid references public.profiles(id), add column if not exists assignee_id uuid references public.profiles(id), add column if not exists client_id uuid references public.clients(id);
+update public.auvo_historical_tasks h set author_id=(select p.id from public.profiles p where p.auvo_id=h.payload->>'idUserFrom'),assignee_id=(select p.id from public.profiles p where p.auvo_id=h.payload->>'idUserTo'),client_id=(select c.id from public.clients c where c.auvo_id=h.payload->>'customerId');
+create index if not exists historical_author_idx on public.auvo_historical_tasks(author_id);
+create index if not exists historical_assignee_idx on public.auvo_historical_tasks(assignee_id);
+create index if not exists historical_client_idx on public.auvo_historical_tasks(client_id);

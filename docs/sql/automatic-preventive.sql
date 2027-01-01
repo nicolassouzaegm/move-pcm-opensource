@@ -1,0 +1,3 @@
+-- Preventiva mensal automática (aplicado em 21/12/2026): pcm_private.preventive_sync(), cron pcm-preventivas,
+-- scheduled_occurrences.completed_historical_id. Ver migrações automatic_monthly_preventive e preventive_sync_history_by_name.
+-- automatic_contract_lifecycle: contrato criado/encerrado por gatilho (equipment, visits); montagem/desmontagem em andamento fica fora.

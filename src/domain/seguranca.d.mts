@@ -1,0 +1,10 @@
+export type Tipo='epi'|'treinamento'|'autorizacao'|'aso';
+export type Situacao='vencido'|'vencendo'|'valido'|'sem'|'substituido'|'anulado';
+export type Registro={id:number;profile_id:string;kind:Tipo;title:string;issued_on:string;expires_on:string|null;reference:string;note:string;acknowledged_at:string|null;voided_at:string|null;void_reason:string|null};
+export type Classificado=Registro&{situacao:Situacao};
+export const TIPOS:Record<Tipo,string>;
+export const SITUACOES:Record<Situacao,string>;
+export function classificar(r:Registro[],hoje:string):Classificado[];
+export function porConfirmar(r:Classificado):boolean;
+export function filtrar(r:Classificado[],f:{pessoa?:string;tipo?:string;situacao?:string},nomes:Map<string,string>):Classificado[];
+export function dossie(r:Classificado[],nomes:Map<string,string>):string;

@@ -1,0 +1,5 @@
+begin;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('pcm-attachments','pcm-attachments',false,10485760,array['image/png','image/jpeg','image/webp']) on conflict(id) do nothing;
+create policy pcm_attachment_upload on storage.objects for insert to authenticated with check(bucket_id='pcm-attachments' and (storage.foldername(name))[1]=auth.uid()::text and exists(select 1 from public.profiles p where p.id=auth.uid() and p.active and p.role in ('admin','technician')));
+create policy pcm_attachment_read on storage.objects for select to authenticated using(bucket_id='pcm-attachments' and exists(select 1 from public.profiles p where p.id=auth.uid() and p.active and (p.role='admin' or (p.role='technician' and (storage.foldername(name))[1]=auth.uid()::text))));
+commit;

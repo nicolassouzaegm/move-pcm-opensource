@@ -1,0 +1,10 @@
+export function percentual(texto:string):number|null;
+export function reajustar(centavos:number,pct:number):{novo:number;diferenca:number};
+export function limiteDoAviso(vigencia:string,dias:number):string;
+export const INDICES: [string, number][];
+export function proximoReajuste(base: string): string;
+export function noMesDoReajuste(base: string, hoje: string): boolean;
+export type Acumulado = { pct: number; de: string; ate: string };
+export function acumulado12(serie: { data: string; valor: string }[], vencimento: string): Acumulado | null;
+export function maisFavoravel<T extends { pct: number }>(lista: T[]): T | null;
+export function buscarIndices(vencimento: string, buscar?: typeof fetch): Promise<(Acumulado & { nome: string })[]>;

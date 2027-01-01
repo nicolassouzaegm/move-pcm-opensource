@@ -1,0 +1,25 @@
+.move-ai-bloco{display:grid;gap:6px;margin-bottom:12px}
+.move-ai-titulo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.manager main .move-ai .move-ai-titulo h3{margin:0}
+.manager main .move-ai-titulo button{width:auto;flex:none;margin:0;padding:5px 10px;font-size:var(--text-sm)}
+/* No celular o Atualizar fica na própria tela, e não na barra de cima. */
+.move-ai>.mv-controles,.move-ai-bloco>.mv-controles{margin:4px 0 10px}
+.move-ai-fonte{font-size:var(--text-sm)!important}
+.move-ai-lista{box-sizing:border-box;width:min(640px,calc(100vw - 24px));max-height:min(86dvh,900px);padding:0;overflow:hidden;background:var(--bg-surface-1);color:var(--text);border:1px solid var(--border);border-radius:12px}
+.move-ai-lista[open]{display:flex;flex-direction:column}.move-ai-lista-corpo{overflow:auto;overscroll-behavior:contain;min-height:0}
+/* Só o corpo da janela rola: o cabeçalho da tabela para no topo dele. */
+.move-ai-lista .mv-tabela-quadro,.manager .move-ai-lista .mv-tabela-rolagem.mv-tabela-rolagem{overflow:visible;max-height:none}.move-ai-lista thead th{position:sticky;top:0;z-index:1}
+.move-ai-lista::backdrop{background:#000a}
+.manager main .move-ai-lista header{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+.move-ai-lista header>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.manager main .move-ai-lista h3{margin:0}.manager main .move-ai-lista header button{width:auto;margin:0;justify-self:start}
+.move-ai-lista section{padding:6px 14px 10px}.move-ai-lista h4{margin:4px 0;font-size:var(--text-md)}
+.move-ai-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:8px}
+.move-ai-links a,.move-ai-links button{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface-2);color:var(--text);text-decoration:none}
+.move-ai-links a:hover,.move-ai-links button:hover{border-color:var(--accent)}
+.manager main .move-ai p:not([class^=mv-]){font-size:var(--text-md);margin:0}
+.manager main .move-ai h3:not([class^=mv-]){font-size:14px;margin:0 0 8px}
+@media(max-width:720px){
+ .move-ai-links{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
+ .manager main .move-ai-titulo button{min-height:36px}
+}

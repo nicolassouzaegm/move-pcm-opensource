@@ -1,0 +1,11 @@
+begin;
+create table public.auvo_sync_history(id uuid primary key default gen_random_uuid(),actor_id uuid not null references public.profiles(id),resource text not null,started_at timestamptz not null default now(),finished_at timestamptz,status text not null default 'running' check(status in ('running','success','failed')),records integer not null default 0,error text);
+create table public.auvo_technicians(auvo_id text primary key,name text not null,active boolean,synced_at timestamptz not null default now());
+alter table public.auvo_sync_history enable row level security;
+alter table public.auvo_technicians enable row level security;
+revoke all on public.auvo_sync_history,public.auvo_technicians from anon,authenticated;
+grant select on public.auvo_sync_history,public.auvo_technicians to authenticated;
+grant select,insert,update on public.auvo_sync_history,public.auvo_technicians to service_role;
+create policy auvo_history_admin on public.auvo_sync_history for select to authenticated using ((select pcm_private.is_admin()));
+create policy auvo_technicians_admin on public.auvo_technicians for select to authenticated using ((select pcm_private.is_admin()));
+commit;

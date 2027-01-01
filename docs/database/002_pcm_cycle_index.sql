@@ -1,0 +1,1 @@
+create index cycles_equipment_type_idx on public.maintenance_cycles(equipment_id,type_id);

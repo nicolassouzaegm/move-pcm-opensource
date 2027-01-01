@@ -1,0 +1,1 @@
+alter policy pcm_attachment_read on storage.objects using(bucket_id='pcm-attachments' and exists(select 1 from public.profiles p where p.id=auth.uid() and p.active and (p.role='admin' or (p.role='technician' and (storage.foldername(objects.name))[1]=auth.uid()::text))));

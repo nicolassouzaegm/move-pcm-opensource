@@ -1,0 +1,15 @@
+grant insert(name,type_id,asset_code,manufacturer_model,internal_code,technical_notes,client_id,installation_status,registry_reviewed_at) on public.equipment to authenticated;
+grant update(name,asset_code,manufacturer_model,technical_notes) on public.equipment to authenticated;
+create policy equipment_admin_create on public.equipment for insert to authenticated with check ((select pcm_private.is_admin()) and auvo_id is null and internal_code is not null and (installation_status<>'installed' or client_id is not null));
+create trigger pcm_audit_equipment_registry after insert or update of name,asset_code,manufacturer_model,technical_notes,client_id,installation_status,active on public.equipment for each row execute function pcm_private.audit_change();
+create or replace function public.pcm_save_equipment(p_id uuid,p_type uuid,p_name text,p_model text,p_asset text,p_notes text,p_client uuid,p_status text) returns uuid language plpgsql security invoker set search_path='' as $$ declare v_id uuid; begin
+if not pcm_private.is_admin() then raise exception 'Acesso restrito'; end if;
+if nullif(trim(p_name),'') is null or nullif(trim(p_asset),'') is null or p_type is null then raise exception 'Preencha categoria, nome e identificação'; end if;
+perform pg_catalog.pg_advisory_xact_lock(837219);
+if exists(select 1 from public.equipment e where e.id is distinct from p_id and e.type_id=p_type and lower(trim(e.asset_code))=lower(trim(p_asset)) and (lower(trim(coalesce(e.manufacturer_model,'')))=lower(trim(coalesce(p_model,''))) or nullif(trim(coalesce(e.manufacturer_model,'')),'') is null or nullif(trim(coalesce(p_model,'')),'') is null) and (e.client_id is not distinct from p_client or lower(trim(p_asset)) not in ('social 01','serviço 02'))) then raise exception 'Possível equipamento duplicado. Confira o cadastro existente.'; end if;
+if p_id is null then
+if p_status not in ('installed','unknown','dismantled') or (p_status='installed' and p_client is null) or (p_status='unknown' and p_client is not null) then raise exception 'Situação inicial inválida'; end if;
+if p_client is not null and not exists(select 1 from public.clients where id=p_client and active) then raise exception 'Cliente inválido'; end if;
+insert into public.equipment(name,type_id,asset_code,manufacturer_model,internal_code,technical_notes,client_id,installation_status,registry_reviewed_at) values(trim(p_name),p_type,trim(p_asset),nullif(trim(p_model),''),'PCM-'||gen_random_uuid()::text,nullif(trim(p_notes),''),p_client,p_status,now()) returning id into v_id;
+else update public.equipment set name=trim(p_name),asset_code=trim(p_asset),manufacturer_model=nullif(trim(p_model),''),technical_notes=nullif(trim(p_notes),''),registry_reviewed_at=now() where id=p_id and type_id=p_type returning id into v_id; if v_id is null then raise exception 'Equipamento não encontrado ou categoria alterada'; end if; end if; return v_id; end $$;
+revoke all on function public.pcm_save_equipment(uuid,uuid,text,text,text,text,uuid,text) from public,anon; grant execute on function public.pcm_save_equipment(uuid,uuid,text,text,text,text,uuid,text) to authenticated;

@@ -1,0 +1,1 @@
+update public.equipment set internal_code='PCM-AUVO-'||auvo_id where internal_code is null and auvo_id ~ '^[0-9]+$' and not active;

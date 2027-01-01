@@ -1,0 +1,39 @@
+# dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+# segredos e ambiente
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+.dev.vars
+# certificados e chaves (Banco Inter, certificado A1, TLS)
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+# bancos, cópias e arquivos enviados
+*.dump
+*.bak
+*.sqlite
+*.db
+*.sql.gz
+*.movebackup
+uploads/
+backups/
+# plataformas e ferramentas
+.vercel/
+.wrangler/
+supabase/.temp/
+supabase/.branches/
+browser-results/
+coverage/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.idea/
+.vscode/

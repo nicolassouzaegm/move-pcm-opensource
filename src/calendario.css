@@ -1,0 +1,97 @@
+.calendario{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.manager main .calendario h3{margin:0;font-size:16px}.manager main .calendario h3::first-letter{text-transform:uppercase}
+.manager main .calendario h4{margin:0 0 6px;font-size:var(--text-md)}
+.manager main .calendario h4 small{font-weight:400;color:var(--muted)}
+.cal-barra,.cal-filtros{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.cal-barra [role=group],.cal-filtros [role=group]{display:flex;flex-wrap:wrap;gap:4px}
+.manager main .calendario button{width:auto;margin:0;font-size:var(--text-sm)}
+.manager main .cal-barra button,.manager main .cal-chave{min-height:34px;padding:5px 10px}
+.manager main .calendario button[aria-pressed=true].secondary-action,.manager main .calendario .cal-chave[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.manager main .cal-filtros input{width:auto;flex:1 1 220px;max-width:360px;margin:0}
+.manager main .cal-filtros select{width:auto;flex:1 1 150px;max-width:240px;margin:0}
+.manager main .cal-chave{background:transparent;border:1px solid var(--border);color:var(--text)}
+.calendario .cal-executado>span:first-child,.calendario i.cal-executado{color:#a3edc2}
+.calendario .cal-plano>span:first-child,.calendario i.cal-plano{color:#d8b4fe}
+.calendario .cal-aviso>span:first-child,.calendario i.cal-aviso{color:#93c5fd}
+.calendario .cal-prazo>span:first-child,.calendario i.cal-prazo{color:#fdba74}
+.calendario .cal-vencido>span:first-child,.calendario i.cal-vencido{color:#fca5a5}
+.cal-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-cab{text-align:center;font-size:var(--text-sm);color:var(--muted);padding:2px 0}
+.cal-celula{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:96px;padding:3px;background:var(--panel);border:1px solid var(--border);border-radius:6px}
+.cal-fora{opacity:.45}.cal-hoje{border-color:var(--accent)}.cal-marcado{background:var(--surface-hover)}
+.manager main .calendario .cal-numero{align-self:start;min-height:22px;min-width:26px;padding:0 4px;background:none;border:0;color:var(--text);font-weight:700}
+.manager main .calendario .cal-curto{display:block;width:100%;min-height:20px;padding:1px 3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;background:var(--surface-2);border:0;border-radius:3px;color:var(--text);font-weight:400}
+.manager main .calendario .cal-mais{align-self:start;min-height:18px;padding:0 4px;background:none;border:0;color:var(--accent)}
+.cal-marcas{display:none}
+.cal-dia{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0}
+.manager main .calendario .cal-item{display:flex;gap:8px;width:100%;min-height:40px;margin:0 0 4px;padding:6px 8px;text-align:left;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-weight:400}
+.cal-item>span:last-child{display:grid;min-width:0;overflow-wrap:anywhere}.cal-item small{color:var(--muted)}
+.cal-semana{display:grid;gap:8px}
+.manager main .calendario .muted{font-size:var(--text-sm);margin:0}
+.servico-fundo{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#000a}
+.servico-modal{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(88dvh,100%);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;outline:0}
+.servico-modal>header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.servico-modal>header h3{flex:1;margin:0;min-width:0;overflow-wrap:anywhere}
+.servico-corpo{overflow:auto;overscroll-behavior:contain;padding:12px 14px}
+.servico-corpo [hidden]{display:none!important}
+.servico-corpo .panel.history{margin:0;padding:0;border:0;background:none}
+.servico-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.servico-largo{grid-column:1/-1}
+@media(max-width:640px){.servico-fundo{place-items:end stretch;padding:0}.servico-modal{width:100%;max-height:94dvh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+@media print{body:has(.pcm-os-layer) .servico-fundo{display:none!important}}
+.cal-detalhe{width:min(640px,calc(100vw - 24px));max-height:86dvh;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:14px}
+.cal-detalhe::backdrop{background:#000a}
+@media(max-width:720px){
+ .manager main .calendario .cal-curto,.manager main .calendario .cal-mais{display:none}
+ .cal-celula{min-height:52px;position:relative;padding:2px}
+ .manager main .calendario .cal-numero{position:absolute;inset:0;width:100%;display:flex;align-items:flex-start;justify-content:center;padding-top:4px}
+ .cal-marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto;pointer-events:none;font-size:11px;line-height:1.2}
+ .cal-marcas i{font-style:normal}.cal-marcas b{width:100%;text-align:center;font-weight:400;color:var(--muted)}
+}
+.fec-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.manager main .calendario .fec-cartoes button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 10px;text-align:left}
+.fec-cartoes strong{font-size:22px}.fec-cartoes small,.fec-cartoes span{color:var(--muted);font-weight:400}
+.fec-cliente summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;cursor:pointer}.fec-cliente summary span{color:var(--muted)}
+.fec-cliente article{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--border);margin-top:8px}
+.fec-cliente article>div{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}.fec-cliente article small{color:var(--muted)}
+.fechamento li{margin-bottom:4px;overflow-wrap:anywhere}
+/* Planejamento do dia */
+.planejamento .plan-tarefa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--border)}
+.plan-tarefa>div:first-child{display:grid;flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.plan-tarefa small{color:var(--muted)}
+.planejamento .plan-tarefa small.plan-alerta{color:#fca5a5}
+.plan-botoes{display:flex;align-items:center;gap:8px}
+.manager main .planejamento .plan-botoes button{min-height:40px;padding:6px 10px}
+.manager main .planejamento .cal-barra input{width:auto;margin:0}
+.plan-encaixe{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.manager main .planejamento .plan-encaixe input{flex:1 1 220px;width:auto;margin:0}
+.manager main .planejamento .plan-opcao{display:flex;align-items:center;gap:6px;width:auto;margin:0}
+.manager main .planejamento .plan-opcao input{width:auto;margin:0}
+.chamado summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.manager main .planejamento .chamado textarea,.manager main .planejamento .chamado input,.manager main .planejamento .chamado select{width:100%;max-width:none;margin:4px 0 0}
+.chamado-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.chamado label{display:block;min-width:0}
+.chamado>button{margin-top:8px;min-height:40px}
+.manager main .planejamento .plan-botoes select{width:auto;max-width:200px;min-height:40px;margin:0}
+.manager main .planejamento .plan-para{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.manager main .planejamento .plan-para select{width:auto;max-width:260px;margin:0}
+.plan-botoes{flex-wrap:wrap}
+/* Ferramentas */
+.ferramentas summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.ferr-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;align-items:end;margin:8px 0}
+.ferr-form label{display:grid;gap:4px;min-width:0;margin:0}
+.manager main .ferramentas .ferr-form input,.manager main .ferramentas .ferr-form select{width:100%;max-width:none;margin:0}
+.manager main .ferramentas .ferr-form .plan-opcao{display:flex}.manager main .ferramentas .ferr-form .plan-opcao input{width:auto}
+.manager main .calendario.ferramentas button{min-height:40px}
+.manager main .ferramentas p{margin:2px 0 6px}.manager main .ferramentas p.plan-alerta{color:#fdba74}
+.ferramentas li{margin-bottom:4px;overflow-wrap:anywhere}
+.ferr-etiqueta{margin:8px 0}.ferr-etiqueta img{background:#fff;border-radius:6px}
+.minha-seguranca li{margin-bottom:8px;overflow-wrap:anywhere}.minha-seguranca .vence{color:#fdba74}.minha-seguranca summary{cursor:pointer;min-height:40px}
+/* Minuta de inspeção */
+.inspecao fieldset{margin:0}.inspecao legend{padding:0 4px;font-weight:700}
+.manager main .inspecao textarea{width:100%;max-width:none;margin:0;min-width:0}
+.insp-foto{margin:0;display:grid;gap:4px;justify-items:start}.insp-foto img{width:120px;height:90px;object-fit:cover;border-radius:6px}
+.manager main .calendario.inspecao button.danger{background:transparent;border:1px solid var(--danger);color:#fca5a5}
+.horas-custo .cv-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;margin:0 0 10px;min-width:0}
+.horas-custo ul{list-style:none;padding:0}.horas-custo li{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.horas-custo li small{color:var(--muted)}.horas-custo li label{max-width:320px}.horas-custo summary{cursor:pointer}.horas-custo details li{padding:4px 0}
+.apr fieldset{min-width:0;margin:0 0 10px}.apr-equipe{display:flex;flex-wrap:wrap;gap:4px 14px}
+.manager main .apr .apr-equipe input{width:auto}
+.manager main .apr .apr-longo{display:grid;gap:4px;margin:6px 0}.manager main .apr textarea{width:100%;max-width:none;min-width:0;margin:0}

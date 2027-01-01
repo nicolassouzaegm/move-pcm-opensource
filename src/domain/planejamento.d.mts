@@ -1,0 +1,15 @@
+export type Tarefa={id:string;tipo:'preventiva'|'pendencia';equipamentoId:string;clienteId:string;cliente:string;equipamento:string;competencia?:string;prazo:string|null;vencida:boolean;bloqueia:boolean;titulo:string;detalhe:string};
+export type Encaixe={id:string;dia:string;texto:string};
+export type Plano={datas:Record<string,string>;encaixes:Encaixe[]};
+export type FontesPlano={ocorrencias:any[];ciclos:any[];pendencias:any[];visitas:any[];equipamentos:any[];clientes:any[]};
+export function montarTarefas(f:FontesPlano,hoje:string):Tarefa[];
+export function atuais(t:Tarefa[],hoje:string):Tarefa[];
+export function porClienteNaOrdem(t:Tarefa[]):{id:string;cliente:string;tarefas:Tarefa[]}[];
+export const PLANO_VAZIO:Plano;
+export function lerPlano(texto:string|null):Plano;
+export function textoDoPlano(dia:string,tarefas:Tarefa[],encaixes:Encaixe[]):string;
+export function planoDasLinhas(linhas:{id:string;day:string;note:string;technician_id:string|null}[]):Plano&{tecnicos:Record<string,string>};
+export type ItemDoTecnico={id:string;dia:string;titulo:string;cliente:string;equipamento:string;detalhe:string};
+export function itensDoTecnico(linhas:{id:string;day:string;note:string}[],f:{pendencias:any[];ocorrencias:any[];ciclos:any[];equipamentos:any[];clientes:any[]},hoje:string):ItemDoTecnico[];
+export function mudancas(vistos:Record<string,string>|null,itens:ItemDoTecnico[],hoje:string):{marcas:Record<string,string>;saiu:number};
+export function doTecnico<T extends {id:string}>(itens:T[],tecnicos:Record<string,string>,tecnico:string):T[];
